@@ -12,7 +12,7 @@ The CI data-plane job is not reliably green yet: on commit `29847ea` it passed i
 failed at stack startup (Iceberg tables never created) in the `main` push run, so check the badge before relying
 on it. Details are in [Limitations](#limitations) and the [evidence index](#evidence-index).
 
-[![CI](https://github.com/Charanloyal/lakeflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Charanloyal/lakeflow/actions/workflows/ci.yml)
+[![CI](https://github.com/charan-reddy-dev/lakeflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/charan-reddy-dev/lakeflow/actions/workflows/ci.yml)
 
 **Demo: https://lakeflow-demo.onrender.com/lakeflow/** (mirror: https://charan-reddy-dev.github.io/lakeflow/), a
 read-only recording of a real CI end-to-end run ([details](#demo))
@@ -21,11 +21,11 @@ read-only recording of a real CI end-to-end run ([details](#demo))
 
 | | |
 |---|---|
-| **Recorded demo (no install):** https://lakeflow-demo.onrender.com/lakeflow/ (also on GitHub Pages: https://charanloyal.github.io/lakeflow/) | The real UI, showing API responses captured from the real stack during the CI end-to-end run. It is read-only and says so on every page. The banner shows the commit, the CI run and the capture time with its age. Health, lag and freshness are the values at capture time, not the current state. Before publishing, CI checks the recording for provenance, secrets and unmasked PII ([`scripts/check_recorded_demo.py`](scripts/check_recorded_demo.py)). The Render free plan (512 MB) cannot run Kafka, Spark and Trino, so Render runs an nginx proxy of the GitHub Pages build ([`render.yaml`](render.yaml)). CI rebuilds that build from `main` after the full-stack job passes. The Render deploy therefore does not change when a new recording is published. Its free instance sleeps when idle, so the first load can take about a minute. |
-| **Live stack in your browser:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Charanloyal/lakeflow?quickstart=1) | A 4-core/16 GB Codespace starts the full stack automatically (the first boot builds images and takes several minutes; the start-up timeout is 25 minutes) and opens the UI. Log in with `admin` / `local-only-admin`. |
+| **Recorded demo (no install):** https://lakeflow-demo.onrender.com/lakeflow/ (also on GitHub Pages: https://charan-reddy-dev.github.io/lakeflow/) | The real UI, showing API responses captured from the real stack during the CI end-to-end run. It is read-only and says so on every page. The banner shows the commit, the CI run and the capture time with its age. Health, lag and freshness are the values at capture time, not the current state. Before publishing, CI checks the recording for provenance, secrets and unmasked PII ([`scripts/check_recorded_demo.py`](scripts/check_recorded_demo.py)). The Render free plan (512 MB) cannot run Kafka, Spark and Trino, so Render runs an nginx proxy of the GitHub Pages build ([`render.yaml`](render.yaml)). CI rebuilds that build from `main` after the full-stack job passes. The Render deploy therefore does not change when a new recording is published. Its free instance sleeps when idle, so the first load can take about a minute. |
+| **Live stack in your browser:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/charan-reddy-dev/lakeflow?quickstart=1) | A 4-core/16 GB Codespace starts the full stack automatically (the first boot builds images and takes several minutes; the start-up timeout is 25 minutes) and opens the UI. Log in with `admin` / `local-only-admin`. |
 | **Locally:** see the [quick start](#quick-start) | Docker only. |
 
-![Overview page, captured by Playwright in CI](https://charanloyal.github.io/lakeflow/screenshots/overview.png)
+![Overview page, captured by Playwright in CI](https://charan-reddy-dev.github.io/lakeflow/screenshots/overview.png)
 
 ## Architecture
 
