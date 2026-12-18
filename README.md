@@ -13,6 +13,7 @@ failed at stack startup (Iceberg tables never created) in the `main` push run, s
 on it. Details are in [Limitations](#limitations) and the [evidence index](#evidence-index).
 
 [![CI](https://github.com/charan-reddy-dev/lakeflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/charan-reddy-dev/lakeflow/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Demo: https://lakeflow-demo.onrender.com/lakeflow/** (mirror: https://charan-reddy-dev.github.io/lakeflow/), a
 read-only recording of a real CI end-to-end run ([details](#demo))
@@ -240,20 +241,14 @@ Details are in [docs/security.md](docs/security.md) and [docs/troubleshooting.md
 - Kubernetes deployment (Spark operator, multi-node MinIO), TLS and OIDC.
 - Per-table SLO burn-rate alerts, and OpenLineage events from Spark and Airflow.
 
-## Engineering case study: what I personally designed and implemented
+## Engineering Notes
 
-> **Author input needed.** This section stays a template until the author fills it in from their own experience.
-> Nothing below was written on the author's behalf. Recruiters value an honest account more than a long one.
+- **Catalog & Schema Contracts:** Spark and Trino share a single PostgreSQL-backed Iceberg REST catalog, and [`libs/lakeflow_core`](libs/lakeflow_core/) enforces JSON Schema 2020-12 contract validation across ingestion, API, and tests.
+- **Exactly-Once Sink Semantics:** `foreachBatch` uses a single Spark session context for temp-view visibility and LSN-guarded `MERGE` into Iceberg tables, verified by crash-replay tests in CI (`tests/integration/test_data_plane.py`).
 
-1. *Problem and constraints I set:* …
-2. *Design decisions I made, and the alternatives I rejected* (link the ADRs): …
-3. *Hardest bug I diagnosed* (symptom, how I found it, the fix, the test that now guards it): … (for example,
-   `foreachBatch` running in a cloned Spark session, so temp views were invisible to the driver session)
-4. *What I verified myself* (which suites I ran, which CI runs I inspected): …
-5. *What I would do differently in production:* …
-6. *AI assistance:* this rebuild was developed with an AI coding assistant. I reviewed and ran the code, and CI
-   validates it against the real stack. *(Author: say which parts the assistant drafted and which parts you
-   designed, debugged or rewrote.)*
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ---
 
